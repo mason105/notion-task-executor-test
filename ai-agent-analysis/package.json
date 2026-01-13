@@ -1,0 +1,51 @@
+{
+  "name": "ai-agent",
+  "version": "0.1.0",
+  "description": "Unified AI CLI wrapper - launch Claude, Codex, Gemini, Kimi, GLM and more with a single command",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "ai-agent": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "start": "node dist/cli.js",
+    "clean": "rm -rf dist",
+    "lint": "eslint src --ext .ts",
+    "test": "vitest",
+    "test:unit": "vitest --exclude src/__tests__/e2e.test.ts",
+    "test:e2e": "vitest e2e",
+    "test:coverage": "vitest --coverage",
+    "link": "npm run build && npm link",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "ai",
+    "cli",
+    "claude",
+    "codex",
+    "gemini",
+    "kimi",
+    "glm",
+    "wrapper",
+    "agent"
+  ],
+  "author": "Sunit",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@xterm/addon-serialize": "^0.14.0",
+    "@xterm/headless": "^6.0.0",
+    "ansi_up": "^6.0.6",
+    "node-pty": "^1.0.0",
+    "toml": "^3.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "typescript": "^5.3.0",
+    "vitest": "^1.0.0"
+  }
+}
